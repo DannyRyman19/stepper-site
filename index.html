@@ -3,541 +3,388 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stepper – Step Tracker &amp; Fitness App</title>
-  <meta name="description" content="Stepper is an iOS step tracking app that turns walking into a habit. Track steps, distance, streaks, and activity rings — all in one place." />
+  <title>Stepper – Walk with a little friend</title>
+  <meta name="description" content="Stepper is a step counter for iPhone and Apple Watch with a little explorer who walks with you. Keep your streak, collect finds for the den, walk to a city and race your friends." />
+  <meta name="theme-color" content="#FCF8EC" />
+  <meta property="og:title" content="Stepper – Walk with a little friend" />
+  <meta property="og:description" content="A step counter with a little explorer who walks with you every day." />
+  <meta property="og:image" content="https://stepper.fit/img/og.jpg" />
+  <meta property="og:url" content="https://stepper.fit/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="apple-itunes-app" content="app-id=6756622419" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sky:        #4DB8E3;
-      --sky-glow:   rgba(77,184,227,0.15);
-      --sky-dim:    rgba(77,184,227,0.10);
-      --sky-border: rgba(77,184,227,0.25);
-      --green:      #3DD68C;
-      --bg:         #07090C;
-      --surface:    #0C1016;
-      --surface-2:  #101820;
-      --border:     rgba(255,255,255,0.065);
-      --text:       #ECF2F7;
-      --muted:      #546370;
+      --paper:   #FCF8EC;
+      --paper-2: #F5EEDA;
+      --card:    #FFFDF6;
+      --ink:     #1C3328;
+      --soft:    #56685C;
+      --pine:    #1F5C45;
+      --sun:     #D9560B;
+      --line:    rgba(28, 51, 40, 0.12);
+      --night:   #12131A;
+      --night-ink: #EDE8DC;
+      --night-pine: #7CC4A0;
+      --round: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'DM Sans', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--round);
+      background: var(--paper);
+      color: var(--ink);
       line-height: 1.6;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
 
-    /* ─── NAV ─── */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(22px, 5vw); }
+
+    /* Nav */
     nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 max(24px, 5vw); height: 56px;
-      background: rgba(7,9,12,0.9);
-      backdrop-filter: saturate(160%) blur(20px);
-      -webkit-backdrop-filter: saturate(160%) blur(20px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(252, 248, 236, 0.88);
+      backdrop-filter: saturate(150%) blur(16px);
+      -webkit-backdrop-filter: saturate(150%) blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-
-    .nav-brand {
-      display: flex; align-items: center; gap: 9px; text-decoration: none;
-    }
-    .nav-icon {
-      width: 28px; height: 28px; border-radius: 7px; overflow: hidden; flex-shrink: 0;
-    }
-    .nav-icon img { width: 100%; height: 100%; display: block; }
-    .nav-wordmark {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.95rem; font-weight: 800; color: var(--text); letter-spacing: 0;
-    }
-
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.1rem; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
     .nav-links { display: flex; gap: 26px; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.875rem; font-weight: 500; transition: color 0.18s;
-    }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a { text-decoration: none; color: var(--soft); font-weight: 600; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--ink); }
+    @media (max-width: 600px) { .nav-links li:nth-child(n+3) { display: none; } .nav-links { gap: 18px; } }
 
-    @media (max-width: 580px) {
-      .nav-links { gap: 16px; }
-      .nav-links li:nth-child(n+3) { display: none; }
+    /* Buttons */
+    .store {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--ink); color: var(--paper);
+      padding: 14px 24px 14px 20px; border-radius: 14px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
+    .store:hover { background: var(--pine); transform: translateY(-1px); }
+    .store svg { width: 20px; height: 20px; }
 
-    /* ─── HERO ─── */
-    .hero {
-      display: flex; flex-direction: column; align-items: center;
-      text-align: center; padding: 100px max(24px, 5vw) 88px;
-      position: relative; overflow: hidden;
+    /* Hero */
+    .hero { position: relative; overflow: hidden; }
+    .hero .wrap {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+      padding-top: 72px; padding-bottom: 40px; position: relative; z-index: 2;
     }
-
-    .hero-glow {
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 600px; height: 480px;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(77,184,227,0.11) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-icon {
-      width: 112px; height: 112px; border-radius: 26px; overflow: hidden;
-      margin-bottom: 38px; position: relative; z-index: 1;
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,0.09),
-        0 28px 56px rgba(0,0,0,0.55),
-        0 0 72px rgba(77,184,227,0.2);
-    }
-    .hero-icon img { width: 100%; height: 100%; display: block; }
-
     .hero h1 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(2.8rem, 6.5vw, 5rem);
-      font-weight: 800; letter-spacing: -0.5px; line-height: 1.04;
-      margin-bottom: 22px; position: relative; z-index: 1;
+      font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: 1.02; font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 22px;
     }
-    .hero h1 em { font-style: normal; color: var(--sky); }
-
-    .hero p {
-      font-size: clamp(1rem, 2.2vw, 1.15rem);
-      color: var(--muted); max-width: 460px;
-      margin-bottom: 44px; line-height: 1.7;
-      position: relative; z-index: 1;
+    .hero h1 em { font-style: normal; color: var(--pine); }
+    .hero .lede { font-size: 1.2rem; color: var(--soft); max-width: 30ch; margin-bottom: 34px; }
+    .hero .small { margin-top: 16px; font-size: 0.92rem; color: var(--soft); }
+    .hero-phone { position: relative; justify-self: center; width: min(320px, 78vw); }
+    .hero-phone .friend {
+      position: absolute; width: 46%; left: -34%; bottom: -2%; z-index: 3;
     }
-
-    .hero-cta { position: relative; z-index: 1; }
-
-    /* ─── BUTTONS ─── */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 24px; border-radius: 11px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.93rem; font-weight: 600; text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    .pano {
+      position: relative; z-index: 1; margin-top: -160px; height: 300px;
+      background-repeat: repeat-x; background-position: center bottom; background-size: auto 100%;
     }
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: var(--sky); color: #041820;
-      box-shadow: 0 6px 28px rgba(77,184,227,0.32);
-    }
-    .btn-primary:hover { box-shadow: 0 10px 40px rgba(77,184,227,0.48); }
-
-    /* ─── SECTION BASE ─── */
-    .section {
-      padding: 88px max(24px, 5vw);
-      max-width: 1100px; margin: 0 auto;
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; text-align: center; padding-top: 48px; }
+      .hero .lede { margin-left: auto; margin-right: auto; }
+      .hero-phone .friend { left: -12%; width: 36%; }
+      .pano { margin-top: -120px; height: 220px; }
     }
 
-    .eyebrow {
-      font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 2.8px; text-transform: uppercase;
-      color: var(--sky); margin-bottom: 14px;
+    /* Phone frame */
+    .phone {
+      background: var(--ink); padding: 9px; border-radius: 46px;
+      box-shadow: 0 30px 60px -28px rgba(28, 51, 40, 0.45);
+    }
+    .phone img { border-radius: 38px; width: 100%; height: auto; }
+
+    /* Sections */
+    section { padding: 96px 0; }
+    .head { max-width: 620px; margin-bottom: 52px; }
+    .head h2, .row h2 {
+      font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; font-weight: 800;
+      letter-spacing: -0.015em; margin-bottom: 14px;
+    }
+    .head p, .row p { color: var(--soft); font-size: 1.1rem; }
+    .rule { width: 34px; height: 4px; border-radius: 2px; background: var(--sun); margin-bottom: 20px; }
+
+    /* Explorers */
+    .explorers { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .crew figure {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      padding: 26px 20px 22px; text-align: center;
+    }
+    .crew img { height: 150px; width: auto; margin: 0 auto 14px; }
+    .crew figcaption strong { display: block; font-size: 1.2rem; font-weight: 800; }
+    .crew figcaption span { color: var(--soft); font-size: 0.95rem; }
+    @media (max-width: 860px) { .crew { grid-template-columns: repeat(2, 1fr); } .crew img { height: 120px; } }
+
+    /* Feature rows */
+    .row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+      padding: 56px 0;
+    }
+    .row + .row { border-top: 1px solid var(--line); }
+    .row .shot { justify-self: center; width: min(300px, 74vw); }
+    .row.flip .shot { order: -1; }
+    .row ul { list-style: none; margin-top: 22px; display: grid; gap: 10px; }
+    .row li { display: flex; gap: 12px; color: var(--soft); }
+    .row li::before {
+      content: ""; flex: none; width: 8px; height: 8px; margin-top: 10px;
+      border-radius: 50%; background: var(--sun);
+    }
+    @media (max-width: 860px) {
+      .row { grid-template-columns: 1fr; gap: 36px; text-align: left; }
+      .row.flip .shot { order: 0; }
     }
 
-    .section-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800; letter-spacing: -0.3px;
-      line-height: 1.08; margin-bottom: 16px;
-    }
+    /* Trio */
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .trio article { text-align: center; }
+    .trio .phone { width: min(250px, 70vw); margin: 0 auto 24px; }
+    .trio h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .trio p { color: var(--soft); max-width: 30ch; margin: 0 auto; }
+    @media (max-width: 860px) { .trio { grid-template-columns: 1fr; gap: 56px; } }
 
-    .section-sub {
-      color: var(--muted); font-size: 1.05rem;
-      max-width: 460px; margin-bottom: 52px; line-height: 1.65;
-    }
+    /* Night */
+    .night { background: var(--night); color: var(--night-ink); }
+    .night .row p, .night .row li { color: rgba(237, 232, 220, 0.72); }
+    .night h2 em { font-style: normal; color: var(--night-pine); }
+    .night .phone { background: #3A372F; }
 
-    /* ─── FEATURES GRID ─── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1px; background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 20px; overflow: hidden;
+    /* Focus and more */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cards div {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px;
     }
+    .cards h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .cards p { color: var(--soft); font-size: 0.98rem; }
+    @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
 
-    .feature-card {
-      background: var(--surface);
-      padding: 26px 24px;
-      transition: background 0.18s;
-    }
-    .feature-card:hover { background: var(--surface-2); }
+    /* Closing */
+    .closing { text-align: center; padding-bottom: 0; }
+    .closing h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .closing p { color: var(--soft); font-size: 1.15rem; margin-bottom: 30px; }
+    .closing .den { width: 260px; margin: 40px auto -6px; position: relative; z-index: 2; }
+    .closing .pano { margin-top: -90px; }
 
-    .feature-icon-wrap {
-      width: 38px; height: 38px;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--sky-dim);
-      border-radius: 9px; margin-bottom: 16px;
-      color: var(--sky);
-    }
-    .feature-icon-wrap svg { width: 19px; height: 19px; }
-
-    .feature-card h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.92rem; font-weight: 700;
-      letter-spacing: 0; margin-bottom: 7px;
-    }
-    .feature-card p {
-      font-size: 0.86rem; color: var(--muted); line-height: 1.6;
-    }
-
-    /* ─── DIVIDER ─── */
-    .divider { border: none; border-top: 1px solid var(--border); }
-
-    /* ─── FOCUS MODE ─── */
-    .focus-band {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(170deg, rgba(77,184,227,0.04) 0%, transparent 55%);
-    }
-
-    .focus-inner {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 80px; align-items: center;
-      max-width: 1100px; margin: 0 auto;
-      padding: 88px max(24px, 5vw);
-    }
-    @media (max-width: 720px) {
-      .focus-inner { grid-template-columns: 1fr; gap: 48px; }
-    }
-
-    .focus-list {
-      list-style: none; display: flex; flex-direction: column;
-      gap: 14px; margin-top: 28px;
-    }
-    .focus-list li { display: flex; gap: 12px; align-items: flex-start; }
-
-    .check-mark {
-      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
-      background: rgba(61,214,140,0.1); border: 1px solid rgba(61,214,140,0.28);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .check-mark svg { width: 9px; height: 9px; color: var(--green); }
-    .focus-list li span { font-size: 0.93rem; color: var(--muted); line-height: 1.55; }
-
-    /* Focus visual card */
-    .focus-visual {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px; padding: 36px 28px;
-      display: flex; flex-direction: column; align-items: center; gap: 22px;
-    }
-
-    .progress-ring-wrap {
-      position: relative; width: 116px; height: 116px;
-    }
-    .progress-ring-wrap svg {
-      width: 116px; height: 116px;
-      transform: rotate(-90deg);
-    }
-    .ring-bg {
-      fill: none; stroke: rgba(255,255,255,0.055); stroke-width: 7;
-    }
-    .ring-fill {
-      fill: none; stroke: var(--sky); stroke-width: 7;
-      stroke-linecap: round;
-      stroke-dasharray: 302;
-      stroke-dashoffset: 121; /* 60% filled */
-    }
-    .ring-center {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 1px;
-    }
-    .ring-pct {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.45rem; font-weight: 800; color: var(--text); line-height: 1;
-    }
-    .ring-lbl {
-      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.8px;
-      text-transform: uppercase; color: var(--muted);
-    }
-
-    .focus-detail { text-align: center; }
-    .focus-detail strong {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem; font-weight: 700; display: block; margin-bottom: 3px;
-    }
-    .focus-detail span { font-size: 0.8rem; color: var(--muted); }
-
-    .badge-row { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
-    .badge {
-      font-size: 0.7rem; font-weight: 600; padding: 4px 9px;
-      border-radius: 5px; border: 1px solid var(--border); color: var(--muted);
-    }
-    .badge.sky {
-      border-color: var(--sky-border); color: var(--sky); background: var(--sky-dim);
-    }
-    .badge.green {
-      border-color: rgba(61,214,140,0.28); color: var(--green);
-      background: rgba(61,214,140,0.08);
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      padding: 52px max(24px, 5vw) 40px;
-      display: flex; flex-direction: column; align-items: center; gap: 20px;
-      text-align: center; border-top: 1px solid var(--border);
-    }
-
-    .footer-brand { display: flex; align-items: center; gap: 10px; }
-    .footer-icon {
-      width: 34px; height: 34px; border-radius: 8px; overflow: hidden;
-    }
-    .footer-icon img { width: 100%; height: 100%; display: block; }
-    .footer-wordmark {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem; font-weight: 800; color: var(--text);
-    }
-
-    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
-    .footer-links a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.84rem; transition: color 0.18s;
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    .footer-copy { font-size: 0.78rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 34px 0 44px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
+    footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
+    footer a { text-decoration: none; color: var(--soft); font-weight: 600; font-size: 0.95rem; }
+    footer a:hover { color: var(--ink); }
+    footer small { color: var(--soft); font-size: 0.88rem; }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
-    <a href="/" class="nav-brand">
-      <div class="nav-icon"><img src="icon.png" alt="" /></div>
-      <span class="nav-wordmark">Stepper</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#focus">Focus Mode</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="terms.html">Terms</a></li>
-    </ul>
+    <div class="wrap">
+      <a href="/" class="brand"><img src="img/icon.png" alt="" />Stepper</a>
+      <ul class="nav-links">
+        <li><a href="#explorers">Explorers</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-icon"><img src="icon.png" alt="Stepper app icon" /></div>
-    <h1>Walking,<br><em>gamified.</em></h1>
-    <p>Step tracking that builds habits — streaks, challenges, activity rings, and Focus Mode, all in one iOS app.</p>
-    <div class="hero-cta">
-      <a href="https://apps.apple.com/us/app/stepper-step-counter-goals/id6756622419" class="btn btn-primary">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-        </svg>
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Walk with a<br><em>little friend.</em></h1>
+        <p class="lede">Stepper counts your steps, keeps your streak and gives you a little explorer who walks with you every day.</p>
+        <a class="store" href="https://apps.apple.com/app/stepper-step-counter-goals/id6756622419">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Download on the App Store
+        </a>
+        <p class="small">Free on iPhone and Apple Watch. Reads your steps from Apple Health.</p>
+      </div>
+      <div class="hero-phone">
+        <div class="phone"><img src="img/shot-today.jpg" width="720" height="1564" alt="Stepper's Today screen: 8,247 steps on a trail gauge, with the mushroom explorer in front of its den." /></div>
+        <img class="friend" src="img/explorer-mushroom.png" alt="" />
+      </div>
+    </div>
+    <div class="pano" data-pano></div>
+  </header>
+
+  <section class="explorers" id="explorers">
+    <div class="wrap">
+      <div class="head">
+        <div class="rule"></div>
+        <h2>Meet the explorers</h2>
+        <p>Your explorer lives on the Today screen, in a painted landscape that changes with the season and the time of day. It walks when you walk, cheers when you reach your goal and sleeps at night.</p>
+      </div>
+      <div class="crew">
+        <figure><img src="img/explorer-mushroom.png" alt="The mushroom explorer waving" /><figcaption><strong>Mushroom</strong><span>With you from day one</span></figcaption></figure>
+        <figure><img src="img/explorer-pebble.png" alt="Pebble waving" /><figcaption><strong>Pebble</strong><span>Joins as you walk</span></figcaption></figure>
+        <figure><img src="img/explorer-pip.png" alt="Pip the bird waving" /><figcaption><strong>Pip</strong><span>Joins as you walk</span></figcaption></figure>
+        <figure><img src="img/explorer-moss.png" alt="Moss the turtle waving" /><figcaption><strong>Moss</strong><span>Joins as you walk</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+
+      <div class="row">
+        <div>
+          <div class="rule"></div>
+          <h2>Make them a home</h2>
+          <p>The den is a cosy room with a fire, a cushion and wooden shelves. Everything you find on your walks goes on them.</p>
+          <ul>
+            <li>Collect finds, from acorns and pinecones to a rare lantern or star shard</li>
+            <li>Complete a season's set to earn its keepsake and that season's app icons</li>
+            <li>Every explorer has an outfit for each season, and you choose what they wear</li>
+          </ul>
+        </div>
+        <div class="shot phone"><img src="img/shot-den.jpg" width="720" height="1564" loading="lazy" alt="The den's shelves of finds collected on walks." /></div>
+      </div>
+
+      <div class="row flip">
+        <div>
+          <div class="rule"></div>
+          <h2>Keep your streak alive</h2>
+          <p>Hit your goal each day and your streak grows. The Streak screen shows your next milestone, your best run and the last five weeks.</p>
+          <ul>
+            <li>Earn the trail patch at 7 days, the lantern at 30, the golden cap at 100 and the cape at 365</li>
+            <li>The Step Bank saves a day when life gets in the way</li>
+            <li>Streak at risk? A Live Activity shows the steps left and the time to midnight</li>
+          </ul>
+        </div>
+        <div class="shot phone"><img src="img/shot-streak.jpg" width="720" height="1564" loading="lazy" alt="The Streak screen: 365 days in a row, with the explorer by its campfire." /></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="rule"></div>
+          <h2>Walk to a city, get a postcard</h2>
+          <p>Pick a destination and walk there from your front door, one day at a time. Follow your route on the map, and when you arrive there's a painted postcard waiting.</p>
+        </div>
+        <div class="shot phone"><img src="img/shot-postcard.jpg" width="720" height="1564" loading="lazy" alt="A postcard from Paris after completing a walking challenge." /></div>
+      </div>
+
+      <div class="row flip">
+        <div>
+          <div class="rule"></div>
+          <h2>Collect every patch</h2>
+          <p>Hand-painted badges for step milestones, streaks and workouts. Your explorer holds up each new one as you earn it.</p>
+        </div>
+        <div class="shot phone"><img src="img/shot-achievements.jpg" width="720" height="1564" loading="lazy" alt="The Achievements screen with painted badges." /></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="trio">
+        <article>
+          <div class="phone"><img src="img/shot-analytics.jpg" width="720" height="1564" loading="lazy" alt="Monthly analytics calendar." /></div>
+          <h3>Every day, at a glance</h3>
+          <p>Month and year views, your top days, trends and a Wrapped for your year.</p>
+        </article>
+        <article>
+          <div class="phone"><img src="img/shot-rings.jpg" width="720" height="1564" loading="lazy" alt="Activity rings and the latest workout." /></div>
+          <h3>Close your rings</h3>
+          <p>Move, Exercise and Stand next to your steps, plus your walks, runs and hikes.</p>
+        </article>
+        <article>
+          <div class="phone"><img src="img/shot-friends.jpg" width="720" height="1564" loading="lazy" alt="The friends leaderboard." /></div>
+          <h3>Race your friends</h3>
+          <p>A shared leaderboard, step battles and team challenges you win together.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="wrap">
+      <div class="row flip" style="padding: 0;">
+        <div>
+          <h2>Cosy <em>at night</em></h2>
+          <p>As the day ends your explorer yawns, the sky turns to stars and the whole app settles into dark mode.</p>
+          <ul>
+            <li>A painted app icon, with a night version for dark mode</li>
+            <li>Icons for every explorer in every season, unlocked as you go</li>
+          </ul>
+        </div>
+        <div class="shot phone"><img src="img/shot-night.jpg" width="720" height="1564" loading="lazy" alt="The Today screen at night in dark mode." /></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="rule"></div>
+        <h2>And the rest</h2>
+      </div>
+      <div class="cards">
+        <div>
+          <h3>Focus Mode</h3>
+          <p>Lock the apps you pick until you've walked enough for the day. They unlock the moment you hit your goal, and your choices never leave your phone.</p>
+        </div>
+        <div>
+          <h3>Widgets and Lock Screen</h3>
+          <p>Your explorer and your trail on the Home Screen, the Lock Screen and in the Dynamic Island.</p>
+        </div>
+        <div>
+          <h3>Apple Watch</h3>
+          <p>A companion app with complications that stays in sync with your iPhone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>Your explorer is waiting.</h2>
+      <p>Free to download. Premium unlocks the extras.</p>
+      <a class="store" href="https://apps.apple.com/app/stepper-step-counter-goals/id6756622419">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         Download on the App Store
       </a>
+      <img class="den" src="img/den.png" alt="" loading="lazy" />
     </div>
+    <div class="pano" data-pano></div>
   </section>
 
-  <!-- FEATURES -->
-  <section class="section" id="features">
-    <p class="eyebrow">What's inside</p>
-    <h2 class="section-title">Everything you need<br>to stay active</h2>
-    <p class="section-sub">Built on HealthKit, designed to keep you moving day after day.</p>
-
-    <div class="features-grid">
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Walking figure / steps -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="4.5" r="1.5"/>
-            <path d="M9 10.5l1.5 4.5-2 4.5M15 10.5l-1.5 4.5 2 4.5M9 15l6-2"/>
-            <path d="M8 10.5c0-2.5 1.5-3.5 4-3.5s4 1 4 3.5"/>
-          </svg>
-        </div>
-        <h3>Step &amp; Distance Tracking</h3>
-        <p>Real-time step counting via HealthKit and the device pedometer. Track by steps or distance in metric or imperial.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Calendar streak -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="17" rx="3"/>
-            <path d="M3 9h18M8 2v4M16 2v4"/>
-            <path d="M8.5 14l2.5 2.5 4.5-4.5"/>
-          </svg>
-        </div>
-        <h3>Daily Streaks</h3>
-        <p>Build consecutive-day streaks by hitting your daily goal. Protect your streak with Travel Mode when you're away.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Trophy -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 4h14v5a7 7 0 0 1-14 0V4z"/>
-            <path d="M5 7H3a2 2 0 0 0 2 2M19 7h2a2 2 0 0 1-2 2"/>
-            <path d="M12 16v4M8 20h8"/>
-          </svg>
-        </div>
-        <h3>Achievements</h3>
-        <p>Earn badges for step milestones, workout records, and streak lengths. Track personal bests over time.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Map / route -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z"/>
-            <path d="M9 4v13M15 7v13"/>
-          </svg>
-        </div>
-        <h3>Walking Challenges</h3>
-        <p>Walk from your front door to a world destination. Track progress on a live map with waypoints and daily charts.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Activity rings (three concentric arcs) -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
-            <path d="M12 3a9 9 0 1 1-4.5 16.5" stroke-width="2"/>
-            <path d="M12 6a6 6 0 1 1-3 11" stroke-width="2"/>
-            <path d="M12 9a3 3 0 1 1-1.5 5.6" stroke-width="2"/>
-          </svg>
-        </div>
-        <h3>Activity Rings</h3>
-        <p>Apple Fitness-style Move, Exercise, and Stand rings alongside your steps on one dashboard.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Social / two people -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="8" cy="7" r="3"/>
-            <path d="M2 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"/>
-          </svg>
-        </div>
-        <h3>Friends &amp; Leaderboards</h3>
-        <p>Add friends, compare daily steps on a shared leaderboard, and compete in 1v1 challenges with push notifications.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Bar chart / analytics -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 20V12M9 20V8M14 20V14M19 20V4"/>
-            <path d="M2 20h20"/>
-          </svg>
-        </div>
-        <h3>Analytics &amp; Year in Review</h3>
-        <p>Month-by-month history, top step days, yearly trends, and a Wrapped-style annual recap.</p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon-wrap">
-          <!-- Apple Watch -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="7" y="5" width="10" height="14" rx="4"/>
-            <path d="M10 2l-.5 3M14 2l.5 3M10 22l-.5-3M14 22l.5-3"/>
-            <path d="M12 10.5v2.5l1.5 1"/>
-          </svg>
-        </div>
-        <h3>Apple Watch Support</h3>
-        <p>Companion watchOS app with complications and real-time sync to your iPhone via WatchConnectivity.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- FOCUS MODE -->
-  <section class="focus-band" id="focus">
-    <div class="focus-inner">
-
-      <div>
-        <p class="eyebrow">Focus Mode</p>
-        <h2 class="section-title">Block apps until<br>you hit your goal</h2>
-        <p style="color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 420px;">
-          Focus Mode uses iOS Screen Time to shield selected apps until you've walked enough for the day. The moment your goal is met, apps unblock automatically.
-        </p>
-        <ul class="focus-list">
-          <li>
-            <span class="check-mark">
-              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1.5 5l2.5 2.5 4.5-4.5"/>
-              </svg>
-            </span>
-            <span>Pick any app using the system App Picker — no manual entry</span>
-          </li>
-          <li>
-            <span class="check-mark">
-              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1.5 5l2.5 2.5 4.5-4.5"/>
-              </svg>
-            </span>
-            <span>Apps re-block automatically each midnight for the new day</span>
-          </li>
-          <li>
-            <span class="check-mark">
-              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1.5 5l2.5 2.5 4.5-4.5"/>
-              </svg>
-            </span>
-            <span>Premium: block entire categories and set a custom time window</span>
-          </li>
-          <li>
-            <span class="check-mark">
-              <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1.5 5l2.5 2.5 4.5-4.5"/>
-              </svg>
-            </span>
-            <span>No app selection data ever leaves your device</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="focus-visual">
-        <!-- Progress ring matching app icon motif -->
-        <div class="progress-ring-wrap">
-          <svg viewBox="0 0 116 116" aria-hidden="true">
-            <circle class="ring-bg" cx="58" cy="58" r="48"/>
-            <circle class="ring-fill" cx="58" cy="58" r="48"/>
-          </svg>
-          <div class="ring-center">
-            <span class="ring-pct">60%</span>
-            <span class="ring-lbl">Daily Goal</span>
-          </div>
-        </div>
-
-        <div class="focus-detail">
-          <strong>3,240 steps to go</strong>
-          <span>Apps will unlock once your goal is met</span>
-        </div>
-
-        <div class="badge-row">
-          <span class="badge sky">FamilyControls</span>
-          <span class="badge sky">ManagedSettings</span>
-          <span class="badge green">Privacy-first</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- FOOTER -->
   <footer>
-    <div class="footer-brand">
-      <div class="footer-icon"><img src="icon.png" alt="" /></div>
-      <span class="footer-wordmark">Stepper</span>
+    <div class="wrap">
+      <a href="/" class="brand"><img src="img/icon.png" alt="" />Stepper</a>
+      <div class="links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:support@stepper.fit">Contact</a>
+      </div>
+      <small>&copy; 2026 Daniel Ryman</small>
     </div>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:contact@stepper.fit">Contact</a>
-    </nav>
-    <p class="footer-copy">&copy; 2026 Daniel Ryman. All rights reserved.</p>
   </footer>
 
+  <script>
+    // The landscape follows the season, like it does in the app.
+    (function () {
+      var m = new Date().getMonth();
+      var season = m < 2 || m === 11 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "autumn";
+      document.querySelectorAll("[data-pano]").forEach(function (el) {
+        el.style.backgroundImage = "url(img/pano-" + season + ".jpg)";
+      });
+    })();
+  </script>
 </body>
 </html>
