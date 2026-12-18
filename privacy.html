@@ -4,313 +4,174 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy – Stepper</title>
+  <meta name="description" content="What Stepper collects, where it is kept and the choices you have." />
+  <meta name="theme-color" content="#FCF8EC" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --sky:        #4DB8E3;
-      --sky-glow:   rgba(77,184,227,0.15);
-      --sky-dim:    rgba(77,184,227,0.10);
-      --sky-border: rgba(77,184,227,0.25);
-      --green:      #3DD68C;
-      --bg:         #07090C;
-      --surface:    #0C1016;
-      --surface-2:  #101820;
-      --border:     rgba(255,255,255,0.065);
-      --text:       #ECF2F7;
-      --muted:      #546370;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* ─── NAV ─── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 max(24px, 5vw); height: 56px;
-      background: rgba(7,9,12,0.9);
-      backdrop-filter: saturate(160%) blur(20px);
-      -webkit-backdrop-filter: saturate(160%) blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
-    .nav-icon { width: 28px; height: 28px; border-radius: 7px; overflow: hidden; flex-shrink: 0; }
-    .nav-icon img { width: 100%; height: 100%; display: block; }
-    .nav-wordmark { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--text); letter-spacing: 0; }
-    .nav-links { display: flex; gap: 26px; list-style: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.18s; }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ─── PROSE ─── */
-    .prose {
-      max-width: 700px; margin: 0 auto;
-      padding: 64px max(24px, 5vw) 100px;
-    }
-    .prose .eyebrow {
-      font-size: 0.7rem; font-weight: 600; letter-spacing: 2.8px;
-      text-transform: uppercase; color: var(--sky); margin-bottom: 14px;
-    }
-    .prose h1 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800;
-      letter-spacing: -0.3px; line-height: 1.1; margin-bottom: 10px;
-    }
-    .prose .meta {
-      color: var(--muted); font-size: 0.875rem; margin-bottom: 52px;
-      padding-bottom: 20px; border-bottom: 1px solid var(--border);
-    }
-    .prose h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.3rem; font-weight: 700; letter-spacing: 0;
-      margin-top: 48px; margin-bottom: 14px;
-      padding-top: 48px; border-top: 1px solid var(--border);
-    }
-    .prose h3 {
-      font-size: 0.95rem; font-weight: 600;
-      color: var(--text); margin-top: 24px; margin-bottom: 8px;
-    }
-    .prose p { color: #8A9BAA; margin-bottom: 16px; line-height: 1.75; font-size: 0.95rem; }
-    .prose strong { color: var(--text); font-weight: 600; }
-    .prose a { color: var(--sky); text-decoration: none; }
-    .prose a:hover { text-decoration: underline; }
-    .prose ul, .prose ol { padding-left: 20px; margin-bottom: 16px; }
-    .prose li { color: #8A9BAA; margin-bottom: 7px; font-size: 0.95rem; line-height: 1.65; }
-    .prose table {
-      width: 100%; border-collapse: collapse;
-      margin: 20px 0 28px; font-size: 0.875rem;
-      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
-    }
-    .prose th {
-      text-align: left; padding: 10px 14px;
-      background: var(--surface); color: var(--muted);
-      font-size: 0.68rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-      border-bottom: 1px solid var(--border);
-    }
-    .prose td {
-      padding: 10px 14px; color: #8A9BAA;
-      border-bottom: 1px solid var(--border); line-height: 1.55;
-    }
-    .prose tr:last-child td { border-bottom: none; }
-
-    /* ─── FOOTER ─── */
-    footer {
-      padding: 52px max(24px, 5vw) 40px;
-      display: flex; flex-direction: column; align-items: center; gap: 20px;
-      text-align: center; border-top: 1px solid var(--border);
-    }
-    .footer-brand { display: flex; align-items: center; gap: 10px; }
-    .footer-icon { width: 34px; height: 34px; border-radius: 8px; overflow: hidden; }
-    .footer-icon img { width: 100%; height: 100%; display: block; }
-    .footer-wordmark { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 800; color: var(--text); }
-    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
-    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.84rem; transition: color 0.18s; }
-    .footer-links a:hover { color: var(--text); }
-    .footer-copy { font-size: 0.78rem; color: var(--muted); }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-brand">
-    <div class="nav-icon"><img src="icon.png" alt="" /></div>
-    <span class="nav-wordmark">Stepper</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="privacy.html">Privacy</a></li>
-    <li><a href="terms.html">Terms</a></li>
-  </ul>
-</nav>
-
-<div class="prose">
-  <p class="eyebrow">Legal</p>
-  <h1>Privacy Policy</h1>
-  <p class="meta">App: Stepper &nbsp;·&nbsp; Developer: Daniel Ryman &nbsp;·&nbsp; Last updated: March 2026</p>
-
-  <h2>1. Overview</h2>
-  <p>This Privacy Policy explains what data Stepper collects, how it is used, and your rights. By using Stepper you agree to this policy.</p>
-  <p>This policy covers users worldwide, including those protected by the UK GDPR, EU GDPR, and the California Consumer Privacy Act (CCPA).</p>
-
-  <h2>2. Data We Collect</h2>
-
-  <h3>2.1 Health &amp; Fitness Data (HealthKit)</h3>
-  <p>Stepper reads the following data from Apple HealthKit with your explicit permission:</p>
-  <ul>
-    <li>Step count and daily step history</li>
-    <li>Walking and running distance</li>
-    <li>Workout sessions (walking, running, hiking) including duration, distance, route, heart rate, and calories</li>
-    <li>Active energy burned, exercise minutes, and stand hours (activity rings)</li>
-    <li>Weight entries</li>
-    <li>Cardio fitness (VO2 max)</li>
-  </ul>
-  <p><strong>This data never leaves your device except as described in section 3.</strong> It is not sold or shared with advertisers.</p>
-
-  <h3>2.2 Account Information</h3>
-  <p>If you choose to sign in with Apple:</p>
-  <ul>
-    <li>Your display name (as provided by Apple)</li>
-    <li>A unique user identifier (anonymised by Apple)</li>
-    <li>Profile photo (if you add one within the app)</li>
-  </ul>
-  <p>Sign-in is optional. Most features work without an account.</p>
-
-  <h3>2.3 Social &amp; Activity Data</h3>
-  <p>If you use the Friends and Challenges features, the following is stored on our servers:</p>
-  <ul>
-    <li>Your display name and profile photo</li>
-    <li>Step counts synced daily for the friends leaderboard</li>
-    <li>Friend connections (who you are friends with)</li>
-    <li>Friend challenge records (goal, start/end dates, progress)</li>
-  </ul>
-
-  <h3>2.4 Location Data</h3>
-  <p>Stepper accesses your location only in the following cases:</p>
-  <ul>
-    <li><strong>Territory feature:</strong> your GPS route while the recording screen is active, to colour in map tiles</li>
-    <li><strong>Workout routes:</strong> GPS data recorded during tracked workouts (stored in HealthKit)</li>
-    <li><strong>Challenge map picker:</strong> one-time reverse geocoding to name a destination</li>
-  </ul>
-  <p>Location is not tracked in the background except during an active workout or territory recording session.</p>
-
-  <h3>2.5 Screen Time Data (Focus Mode)</h3>
-  <p>The Focus Mode feature uses Apple's FamilyControls framework. App selections made in Focus Mode are stored using opaque system tokens and never leave your device. Stepper cannot read which specific apps you have selected — only the iOS system can interpret those tokens. No app selection data is sent to our servers.</p>
-
-  <h3>2.6 Push Notification Token</h3>
-  <p>If you grant notification permission, your APNs device token is stored on our servers solely to deliver social notifications (friend requests, challenge updates). It is never used for marketing.</p>
-
-  <h3>2.7 Diagnostics &amp; Crash Reports (Sentry)</h3>
-  <p>Stepper uses Sentry for crash reporting and stability monitoring. This may include:</p>
-  <ul>
-    <li>Crash stack traces</li>
-    <li>Anonymous breadcrumb events (e.g. "workout started", "goal changed") — <strong>no health values are included</strong></li>
-    <li>Device type and iOS version</li>
-  </ul>
-  <p>Sentry data is processed by Functional Software, Inc. under their <a href="https://sentry.io/privacy/">Privacy Policy</a>.</p>
-
-  <h3>2.8 Purchase Information (RevenueCat)</h3>
-  <p>Stepper uses RevenueCat to manage the Stepper Pro subscription. RevenueCat receives:</p>
-  <ul>
-    <li>A pseudonymous user identifier</li>
-    <li>Purchase and subscription status (from the App Store receipt)</li>
-  </ul>
-  <p>RevenueCat does not receive your name, email, or health data. See their <a href="https://www.revenuecat.com/privacy/">Privacy Policy</a>.</p>
-
-  <h2>3. How We Use Your Data</h2>
-  <table>
-    <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td>HealthKit data</td><td>Display your stats, streaks, achievements, and widget</td></tr>
-      <tr><td>Account info</td><td>Identify you on the social leaderboard</td></tr>
-      <tr><td>Social data</td><td>Friends list, challenges, leaderboard</td></tr>
-      <tr><td>Location</td><td>Territory map, workout route display</td></tr>
-      <tr><td>Push token</td><td>Deliver social and reminder notifications</td></tr>
-      <tr><td>Diagnostics</td><td>Fix crashes and improve stability</td></tr>
-      <tr><td>Purchase info</td><td>Unlock Stepper Pro features</td></tr>
-    </tbody>
-  </table>
-  <p>We do not use your data for advertising, profiling, or any purpose beyond operating the app.</p>
-
-  <h2>4. Data Storage &amp; Security</h2>
-  <table>
-    <thead><tr><th>Data</th><th>Stored</th></tr></thead>
-    <tbody>
-      <tr><td>HealthKit data</td><td>On your device (Apple's HealthKit store)</td></tr>
-      <tr><td>Screen Time / Focus Mode selections</td><td>On your device only</td></tr>
-      <tr><td>Social data, push tokens</td><td>Supabase (EU region)</td></tr>
-      <tr><td>Crash reports</td><td>Sentry (EU region)</td></tr>
-      <tr><td>Purchase status</td><td>RevenueCat (United States)</td></tr>
-      <tr><td>App settings, streak, goals</td><td>On your device (UserDefaults)</td></tr>
-    </tbody>
-  </table>
-  <p>All server communication uses TLS. Supabase enforces Row Level Security so users can only access their own data and data shared with friends.</p>
-
-  <h2>5. International Data Transfers</h2>
-  <p>Some of our third-party processors are based outside your country. Where personal data is transferred internationally, we rely on appropriate safeguards:</p>
-  <ul>
-    <li><strong>Supabase</strong> — data stored in the EU; subject to EU GDPR adequacy provisions</li>
-    <li><strong>RevenueCat</strong> — based in the United States; transfers covered by Standard Contractual Clauses (SCCs)</li>
-    <li><strong>Sentry</strong> — data stored in the EU; subject to EU GDPR adequacy provisions</li>
-  </ul>
-
-  <h2>6. Third-Party Services</h2>
-  <table>
-    <thead><tr><th>Service</th><th>Purpose</th><th>Privacy Policy</th></tr></thead>
-    <tbody>
-      <tr><td>Apple HealthKit</td><td>Health data</td><td><a href="https://www.apple.com/privacy/">apple.com/privacy</a></td></tr>
-      <tr><td>Apple Sign In</td><td>Authentication</td><td><a href="https://www.apple.com/privacy/">apple.com/privacy</a></td></tr>
-      <tr><td>Apple Screen Time</td><td>Focus Mode app blocking</td><td><a href="https://www.apple.com/privacy/">apple.com/privacy</a></td></tr>
-      <tr><td>Supabase</td><td>Social features backend</td><td><a href="https://supabase.com/privacy">supabase.com/privacy</a></td></tr>
-      <tr><td>RevenueCat</td><td>Subscription management</td><td><a href="https://www.revenuecat.com/privacy/">revenuecat.com/privacy</a></td></tr>
-      <tr><td>Sentry</td><td>Crash reporting</td><td><a href="https://sentry.io/privacy/">sentry.io/privacy</a></td></tr>
-    </tbody>
-  </table>
-
-  <h2>7. Data Retention</h2>
-  <ul>
-    <li><strong>Social profile &amp; activity data:</strong> retained while your account is active. You can delete your account at any time from Settings → Account → Delete Account, which permanently removes all social data from our servers.</li>
-    <li><strong>Push tokens:</strong> deleted when you delete your account or sign out.</li>
-    <li><strong>Crash reports:</strong> retained by Sentry for 90 days.</li>
-    <li><strong>HealthKit data:</strong> managed entirely by Apple on your device.</li>
-  </ul>
-
-  <h2>8. Your Rights</h2>
-
-  <h3>UK &amp; EU Users (UK GDPR / EU GDPR)</h3>
-  <p>You have the right to:</p>
-  <ul>
-    <li><strong>Access</strong> the personal data we hold about you</li>
-    <li><strong>Rectification</strong> of inaccurate data</li>
-    <li><strong>Erasure</strong> ("right to be forgotten") — delete your account in Settings</li>
-    <li><strong>Restriction</strong> of processing</li>
-    <li><strong>Data portability</strong></li>
-    <li><strong>Object</strong> to processing</li>
-  </ul>
-  <p>To exercise these rights, email <a href="mailto:support@stepper.fit">support@stepper.fit</a>. We will respond within 30 days.</p>
-  <p>UK users may lodge a complaint with the <strong>Information Commissioner's Office (ICO)</strong>: <a href="https://ico.org.uk">ico.org.uk</a>.</p>
-  <p>EU users may lodge a complaint with your local <strong>Data Protection Authority (DPA)</strong>.</p>
-
-  <h3>California Users (CCPA)</h3>
-  <p>California residents have the right to:</p>
-  <ul>
-    <li><strong>Know</strong> what personal information is collected and how it is used</li>
-    <li><strong>Delete</strong> personal information we hold about you</li>
-    <li><strong>Opt out of the sale</strong> of personal information — we do not sell personal information to third parties</li>
-    <li><strong>Non-discrimination</strong> for exercising your privacy rights</li>
-  </ul>
-  <p>To make a CCPA request, email <a href="mailto:support@stepper.fit">support@stepper.fit</a> with the subject line "CCPA Request". We will respond within 45 days.</p>
-
-  <h2>9. Children's Privacy</h2>
-  <p>Stepper is not directed at children. The minimum age to use the social features is <strong>13</strong> (or 16 in countries where EU GDPR applies a higher age of digital consent). We do not knowingly collect personal data from children below the applicable age. If you believe a child has provided us with personal data, please contact us and we will delete it promptly.</p>
-
-  <h2>10. Changes to This Policy</h2>
-  <p>We may update this policy from time to time. We will notify you of significant changes via an in-app notice. Continued use of the app after changes constitutes acceptance.</p>
-
-  <h2>11. Contact</h2>
-  <p><strong>Daniel Ryman</strong><br />
-  Email: <a href="mailto:support@stepper.fit">support@stepper.fit</a></p>
-</div>
-
-<footer>
-  <div class="footer-brand">
-    <div class="footer-icon"><img src="icon.png" alt="" /></div>
-    <span class="footer-wordmark">Stepper</span>
-  </div>
-  <nav class="footer-links" aria-label="Footer">
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="mailto:contact@stepper.fit">Contact</a>
+  <nav>
+    <div class="wrap">
+      <a href="/" class="brand"><img src="img/icon.png" alt="" />Stepper</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
   </nav>
-  <p class="footer-copy">&copy; 2026 Daniel Ryman. All rights reserved.</p>
-</footer>
+
+  <main class="doc">
+    <div class="rule"></div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Stepper, by Daniel Ryman. Last updated 18 December 2026.</p>
+
+    <div class="summary">
+      <h2>The short version</h2>
+      <ul>
+        <li>Your health data stays on your iPhone and Apple Watch. The only health figures that leave your device are your daily step and distance totals, and only if you sign in to use Friends.</li>
+        <li>Your explorer, the den, finds, outfits, streaks and Focus Mode all live on your device.</li>
+        <li>Your location is used to record workout routes and territory, and is never uploaded.</li>
+        <li>No ads, no tracking across other apps, and we never sell your data.</li>
+        <li>You can delete your account, and everything on our server with it, from Settings at any time.</li>
+      </ul>
+    </div>
+
+    <h2>1. Who we are</h2>
+    <p>Stepper is made by Daniel Ryman, an independent developer in the United Kingdom, who is the data controller for the personal data described here. You can reach me at <a href="mailto:support@stepper.fit">support@stepper.fit</a>.</p>
+    <p>This policy applies to the Stepper app for iPhone and Apple Watch, its widgets, and this website. It covers users everywhere, including those protected by the UK GDPR, the EU GDPR and the California Consumer Privacy Act (CCPA).</p>
+
+    <h2>2. What Stepper uses</h2>
+
+    <h3>2.1 Apple Health</h3>
+    <p>With your permission, Stepper reads the following from Apple Health:</p>
+    <ul>
+      <li>Steps, walking and running distance, and flights climbed</li>
+      <li>Walking, running and hiking workouts, including their duration, distance, route, heart rate and calories</li>
+      <li>Active energy, exercise minutes and stand hours (your activity rings)</li>
+      <li>Heart rate and cardio fitness (VO2 max)</li>
+      <li>Sleep</li>
+      <li>Weight</li>
+      <li>Your date of birth and sex, used on your device to estimate heart rate zones and calories</li>
+    </ul>
+    <p>Stepper saves to Apple Health only the workouts you record in the app (with their route, distance and energy) and the weight entries you log.</p>
+    <p>Health data is processed on your device. It is never used for advertising, never sold and never shared with data brokers. The only exception is your daily step and distance totals, which are uploaded if you sign in to use Friends (see 2.3).</p>
+
+    <h3>2.2 Motion and location</h3>
+    <ul>
+      <li><strong>Motion:</strong> while the app is open, Stepper uses your iPhone's motion sensors to count steps live. This stays on your device.</li>
+      <li><strong>Location:</strong> used only while you record a workout or a territory capture, including when the screen is locked during that recording. Workout routes are saved to Apple Health. Territory stays on your device. Your location is never uploaded to us.</li>
+      <li><strong>Challenge destinations:</strong> when you pick a city on the map, Apple's map services look up its name.</li>
+    </ul>
+
+    <h3>2.3 Your account and Friends</h3>
+    <p>An account is optional. Everything except Friends and friend challenges works without one. If you sign in with Apple, we ask Apple only for your name, not your email address. Apple gives us a private identifier for you.</p>
+    <p>When you're signed in, the following is stored on our server so your friends can see it:</p>
+    <ul>
+      <li>Your display name, emoji avatar and friend code</li>
+      <li>Your daily goal and whether you track steps or distance</li>
+      <li>Your current streak, the achievements you've unlocked, your best day for steps, distance and calories, and your totals for the year</li>
+      <li>Your daily step and distance totals, for the leaderboard</li>
+      <li>Who you're friends with, and your friend requests</li>
+      <li>Friend challenges you take part in, and your progress in them</li>
+      <li>The date you joined, your timezone (so reminders arrive at the right local time) and the app version you use</li>
+    </ul>
+    <p>Friends can see your display name, avatar, friend code, streak, achievements, personal bests and step totals. People who aren't your friends can only find you by your exact friend code.</p>
+
+    <h3>2.4 Notifications</h3>
+    <p>If you allow notifications, your device's push token is stored on our server to send friend requests, challenge updates and the evening step reminder (which you can turn off in Settings). Notifications waiting to be sent are queued on the server and deleted after 30 days. We never use notifications for marketing.</p>
+    <p>Goal celebrations, mid-day pace checks and other reminders are scheduled on your device.</p>
+
+    <h3>2.5 Focus Mode</h3>
+    <p>Focus Mode uses Apple's Screen Time framework. The apps you choose are stored as private system tokens that only iOS can read, so Stepper can't tell which apps they are. Your selections and your Focus Mode history never leave your device.</p>
+
+    <h3>2.6 Crash reports</h3>
+    <p>Stepper uses Sentry to find and fix crashes, freezes and slow screens. A report can include the crash details, your device model, iOS version and app version, and short anonymous notes of what happened beforehand (for example, "workout started"). Reports never include health values, your name or screenshots. Sentry stores them in the EU (Germany).</p>
+
+    <h3>2.7 Purchases</h3>
+    <p>Stepper Premium is sold through the App Store and managed by RevenueCat. RevenueCat receives an anonymous app user ID and your purchase status from Apple. It doesn't receive your name, email or health data. Apple handles payment; we never see your card details.</p>
+
+    <h3>2.8 On your device only</h3>
+    <p>Your settings, goals, streak history and Step Bank, your explorer, the den, finds, outfits, badges and postcards, your Wrapped and your Focus Mode history are kept on your device and shared with Stepper's widgets and Apple Watch app. They are not sent to us.</p>
+
+    <h3>2.9 This website</h3>
+    <p>stepper.fit is hosted on GitHub Pages and uses no cookies or analytics. Like any web host, GitHub may log visitors' IP addresses for security. Fonts are loaded from Google Fonts.</p>
+
+    <h2>3. Why we use it</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Purpose</th><th>Legal basis (UK/EU)</th></tr></thead>
+      <tbody>
+        <tr><td>Health, motion and location</td><td>Show your steps, goals, streaks, workouts, trends and widgets</td><td>Your explicit consent, given in iOS</td></tr>
+        <tr><td>Account and Friends data</td><td>Leaderboards, friend requests and challenges</td><td>Performing the service you asked for</td></tr>
+        <tr><td>Push token and timezone</td><td>Deliver social notifications and reminders</td><td>Your consent, given in iOS</td></tr>
+        <tr><td>Crash reports</td><td>Keep the app stable</td><td>Legitimate interest in a working app</td></tr>
+        <tr><td>Purchase status</td><td>Unlock Premium</td><td>Performing the service you bought</td></tr>
+      </tbody>
+    </table>
+    <p>We don't use your data for advertising or profiling, and we don't make automated decisions about you.</p>
+
+    <h2>4. Where it's kept</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Stored</th></tr></thead>
+      <tbody>
+        <tr><td>Health data</td><td>On your devices, in Apple Health</td></tr>
+        <tr><td>Explorer, den, streaks, settings, Focus Mode</td><td>On your devices</td></tr>
+        <tr><td>Account, Friends data, push tokens</td><td>Supabase, EU (Ireland)</td></tr>
+        <tr><td>Crash reports</td><td>Sentry, EU (Germany)</td></tr>
+        <tr><td>Purchase status</td><td>RevenueCat, United States</td></tr>
+      </tbody>
+    </table>
+    <p>All connections are encrypted. The server only lets you read your own data and what your friends share with you. Transfers to RevenueCat in the United States are covered by Standard Contractual Clauses.</p>
+
+    <h2>5. Services we use</h2>
+    <ul>
+      <li>Apple Health, Sign in with Apple, Screen Time and MapKit (<a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a>)</li>
+      <li>Supabase, for accounts and Friends (<a href="https://supabase.com/privacy">privacy policy</a>)</li>
+      <li>Sentry, for crash reports (<a href="https://sentry.io/privacy/">privacy policy</a>)</li>
+      <li>RevenueCat, for subscriptions (<a href="https://www.revenuecat.com/privacy/">privacy policy</a>)</li>
+    </ul>
+
+    <h2>6. How long we keep it</h2>
+    <ul>
+      <li><strong>Account and Friends data:</strong> until you delete your account. Go to Settings, then Account, then Delete account, and your profile, step history, friendships, challenges and push tokens are permanently removed from our server.</li>
+      <li><strong>Push tokens:</strong> replaced when your device issues a new one, and deleted with your account.</li>
+      <li><strong>Queued notifications:</strong> 30 days.</li>
+      <li><strong>Crash reports:</strong> up to 90 days.</li>
+      <li><strong>Data on your device:</strong> until you delete the app. Health data is managed by Apple in the Health app.</li>
+    </ul>
+
+    <h2>7. Your rights</h2>
+    <h3>UK and EU</h3>
+    <p>You can ask to access, correct, delete or export your data, and to restrict or object to how it's used. You can withdraw consent at any time in iOS Settings (Health, Location, Notifications or Screen Time). Email <a href="mailto:support@stepper.fit">support@stepper.fit</a> and I'll reply within 30 days. You can also complain to the UK <a href="https://ico.org.uk">Information Commissioner's Office</a> or your local data protection authority.</p>
+    <h3>California</h3>
+    <p>You have the right to know what personal information is collected, to delete it, and not to be treated differently for using your rights. We don't sell or share personal information for advertising. Email <a href="mailto:support@stepper.fit">support@stepper.fit</a> with the subject "CCPA Request" and I'll reply within 45 days.</p>
+
+    <h2>8. Children</h2>
+    <p>Stepper isn't aimed at children. You must be at least 13 to use Friends (16 where local law sets a higher age). If you think a child has given us personal data, email me and I'll delete it.</p>
+
+    <h2>9. Changes</h2>
+    <p>If this policy changes in a way that matters, I'll update the date above and let you know in the app.</p>
+
+    <h2>10. Contact</h2>
+    <p>Daniel Ryman, <a href="mailto:support@stepper.fit">support@stepper.fit</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="/" class="brand"><img src="img/icon.png" alt="" />Stepper</a>
+      <div class="links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:support@stepper.fit">Contact</a>
+      </div>
+      <small>&copy; 2026 Daniel Ryman</small>
+    </div>
+  </footer>
 
 </body>
 </html>

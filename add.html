@@ -4,120 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add Friend – Stepper</title>
-  <meta name="description" content="Add a friend on Stepper, the iOS step tracking app." />
+  <meta name="description" content="Add a friend on Stepper, the step counter with a little explorer who walks with you." />
+  <meta name="theme-color" content="#FCF8EC" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
   <style>
-    :root {
-      --sky:        #4DB8E3;
-      --sky-dim:    rgba(77,184,227,0.10);
-      --sky-border: rgba(77,184,227,0.25);
-      --bg:         #07090C;
-      --surface:    #0C1016;
-      --border:     rgba(255,255,255,0.065);
-      --text:       #ECF2F7;
-      --muted:      #546370;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'DM Sans', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 22px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px 32px;
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 28px;
+      padding: 34px 30px 30px; max-width: 400px; width: 100%; text-align: center;
     }
-
-    .app-icon {
-      width: 80px; height: 80px; border-radius: 18px;
-      overflow: hidden; margin: 0 auto 20px;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.4), 0 0 40px rgba(77,184,227,0.15);
+    .card .friend { width: 120px; margin: 0 auto 18px; }
+    .card h1 { font-size: 1.6rem; font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+    .card p { color: var(--soft); }
+    .code {
+      display: inline-block; margin: 14px 0 26px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 1.25rem; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--pine); background: var(--paper-2);
+      border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px;
     }
-    .app-icon img { width: 100%; height: 100%; display: block; }
-
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.4rem; font-weight: 800;
-      letter-spacing: -0.5px; margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: var(--muted); font-size: 0.9rem; margin-bottom: 4px;
-    }
-
-    .code-badge {
-      display: inline-block;
-      font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
-      font-size: 1.2rem; font-weight: 600; letter-spacing: 0.14em;
-      background: var(--sky-dim); color: var(--sky);
-      border: 1px solid var(--sky-border);
-      border-radius: 9px; padding: 8px 20px;
-      margin: 16px 0 28px;
-    }
-
     .btn {
-      display: block; width: 100%;
-      padding: 13px 24px; border-radius: 11px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.93rem; font-weight: 600;
-      text-decoration: none; cursor: pointer;
-      border: none; transition: opacity 0.15s, transform 0.15s;
-      margin-bottom: 10px;
+      display: block; width: 100%; padding: 14px 24px; border-radius: 14px;
+      font-family: var(--round); font-size: 1rem; font-weight: 700; text-decoration: none;
+      margin-bottom: 10px; transition: background 0.15s ease;
     }
-    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    .btn-primary {
-      background: var(--sky); color: #041820;
-    }
-
-    .btn-secondary {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.14); }
-
-    .divider-text {
-      color: var(--muted); font-size: 0.78rem;
-      margin: 8px 0 14px;
-    }
-
-    #appstore-link { display: none; }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:hover { background: var(--pine); }
+    .btn-secondary { border: 1px solid var(--line); color: var(--ink); }
+    .btn-secondary:hover { background: var(--paper-2); }
+    .later { font-size: 0.92rem; margin: 10px 0 12px; }
+    #appstore { display: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="app-icon"><img src="icon.png" alt="Stepper" /></div>
-    <h1>Add Friend on Stepper</h1>
-    <p class="subtitle">Someone wants to connect with you.</p>
-    <p class="subtitle">Friend code:</p>
-    <div class="code-badge" id="code-display">—</div>
+  <main>
+    <div class="card">
+      <img class="friend" src="img/explorer-mushroom.png" alt="" />
+      <h1>You've been invited to walk together</h1>
+      <p>Someone wants to add you as a friend on Stepper. Their friend code is</p>
+      <div class="code" id="code-display">—</div>
 
-    <a class="btn btn-primary" id="open-btn" href="#">Open in Stepper</a>
+      <a class="btn btn-primary" id="open-btn" href="#">Open in Stepper</a>
 
-    <p class="divider-text">Don't have Stepper yet?</p>
-    <a class="btn btn-secondary" id="appstore-link"
-       href="https://apps.apple.com/us/app/stepper-step-counter-goals/id6756622419" target="_blank">
-      Download on the App Store
-    </a>
-  </div>
+      <div id="appstore">
+        <p class="later">Don't have Stepper yet?</p>
+        <a class="btn btn-secondary" href="https://apps.apple.com/app/stepper-step-counter-goals/id6756622419">Download on the App Store</a>
+      </div>
+    </div>
+  </main>
 
   <script>
     (function () {
@@ -136,7 +76,7 @@
       }
 
       setTimeout(function () {
-        document.getElementById('appstore-link').style.display = 'block';
+        document.getElementById('appstore').style.display = 'block';
       }, 3000);
     })();
   </script>

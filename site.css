@@ -1,0 +1,83 @@
+/* Shared styles for the privacy, terms and add-friend pages. The homepage keeps its own inline styles. */
+:root {
+  --paper:   #FCF8EC;
+  --paper-2: #F5EEDA;
+  --card:    #FFFDF6;
+  --ink:     #1C3328;
+  --soft:    #56685C;
+  --pine:    #1F5C45;
+  --sun:     #D9560B;
+  --line:    rgba(28, 51, 40, 0.12);
+  --round: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--round);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--pine); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(22px, 5vw); }
+
+nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(252, 248, 236, 0.88);
+  backdrop-filter: saturate(150%) blur(16px);
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.1rem; color: var(--ink); }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav-links { display: flex; gap: 26px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--soft); font-weight: 600; font-size: 0.95rem; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+
+/* Legal pages */
+.doc { max-width: 760px; margin: 0 auto; padding: 64px max(22px, 5vw) 96px; }
+.doc .rule { width: 34px; height: 4px; border-radius: 2px; background: var(--sun); margin-bottom: 20px; }
+.doc h1 { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; margin-bottom: 10px; }
+.doc .meta { color: var(--soft); font-size: 0.95rem; margin-bottom: 28px; }
+.doc .summary {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 22px 24px; margin-bottom: 44px;
+}
+.doc .summary h2 { margin-top: 0; font-size: 1.1rem; }
+.doc h2 { font-size: 1.45rem; font-weight: 800; margin: 44px 0 12px; line-height: 1.2; }
+.doc h3 { font-size: 1.1rem; font-weight: 800; margin: 26px 0 8px; }
+.doc p { color: var(--soft); margin-bottom: 14px; }
+.doc ul { margin: 0 0 16px 0; padding-left: 0; list-style: none; }
+.doc li { color: var(--soft); margin-bottom: 8px; padding-left: 20px; position: relative; }
+.doc li::before {
+  content: ""; position: absolute; left: 2px; top: 0.72em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--sun);
+}
+.doc strong { color: var(--ink); }
+.doc table {
+  width: 100%; border-collapse: collapse; margin: 6px 0 20px; font-size: 0.95rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+}
+.doc th, .doc td { text-align: left; padding: 11px 14px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.doc tr:last-child td { border-bottom: 0; }
+.doc th { font-weight: 800; color: var(--ink); background: var(--paper-2); }
+.doc td { color: var(--soft); }
+.doc td:first-child { color: var(--ink); font-weight: 600; }
+@media (max-width: 600px) {
+  .doc table, .doc thead, .doc tbody, .doc tr, .doc th, .doc td { display: block; }
+  .doc thead { display: none; }
+  .doc tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .doc td { border: 0; padding: 4px 14px; }
+}
+
+footer { border-top: 1px solid var(--line); padding: 34px 0 44px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
+footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
+footer a { text-decoration: none; color: var(--soft); font-weight: 600; font-size: 0.95rem; }
+footer a:hover { color: var(--ink); }
+footer small { color: var(--soft); font-size: 0.88rem; }
